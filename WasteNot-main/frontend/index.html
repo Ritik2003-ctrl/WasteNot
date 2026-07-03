@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WasteNot - About Us</title>
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="logo">
+      <img src="blankBG logo.png" alt="WasteNot Logo" class="logo-image">
+    </div>
+    <nav class="desktop-nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" aria-label="Open navigation" aria-controls="mobileNav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mobileNav" class="mobile-nav" hidden>
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-buttons">
+      <a href="login.html" class="btn">Login / Register</a>
+      <a href="list_food.html" class="btn" id="listFoodBtn">List Excess Food</a>
+      <a href="claim_food.html" class="btn">Claim Food</a>
+      <a href="food_history.html" class="btn">Your History</a>
+    </div>
+  </div>
+
+  <div class="headphoto">
+    <img src = "C:\Users\pradeep\OneDrive\Desktop\wastenot\Screenshot 2025-06-30 022101.png">
+  </div>
+  
+    
+
+    <section class="about-content">
+      <h2>Our Mission</h2>
+      <p>To bridge the gap between surplus food and hunger by redistributing excess food from individuals, events, and businesses to those in need, ensuring no meal goes to waste.</p>
+      <h2>Our Vision</h2>
+      <p>We envision a hunger-free community where every meal is valued, and food waste is minimized through collective action and compassion.</p>
+      <h2>How It Works</h2>
+      <p>Food donors list excess food on our platform. Our network of volunteers and partner organizations claim and collect the food, delivering it safely to people in need. Together, we make food accessible, reduce waste, and build stronger communities.</p>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="gallery-section">
+      <h2>Our Work in Action</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="gallery photo 1.png" alt="Volunteers serving food"></div>
+        <div class="gallery-item"><img src="Screenshot 2025-07-04 021140.png" alt="Food collection"></div>
+        <div class="gallery-item"><img src="gallery photo 3.png" alt="Community meal"></div>
+      </div>
+      <p class="gallery-caption">Every meal matters. Every hand helps. Join us in making a difference!</p>
+    </section>
+
+    <!-- Impact Statistics Section -->
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat">
+        <div class="stat-number">25+</div>
+        <div class="stat-label">Meals Served</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">120+</div>
+        <div class="stat-label">Volunteers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">18+</div>
+        <div class="stat-label">Food Donors</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Cities Impacted</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <section class="more-info">
+      <h2>Why Food Redistribution?</h2>
+      <p>Every year, hundreds of tons of food is wasted while millions go hungry. WasteNot is committed to changing this by taking from those who have surplus and giving to those who need it most. Our platform makes it easy for anyone to contribute, whether you are an individual, a restaurant, or an event organizer. Together, we can create a sustainable solution to hunger and food waste.</p>
+      <h2>Get Involved</h2>
+      <p>Become a volunteer, partner with us, or simply spread the word. Your support helps us reach more people and save more food. Explore our platform to see how you can make a difference today!</p>
+    </section>
+
+  </div>
+
+  <footer><p>&copy; 2025 WasteNot | Empowering Communities. Ending Hunger.</p></footer>
+  <script src="scriptindex.js"></script>
+  <script src="navbar.js"></script>
+  <script>
+  function animateCountUp(el, target, duration = 1200) {
+    let start = 0;
+    let startTime = null;
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      el.textContent = Math.floor(progress * (target - start) + start).toLocaleString();
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = target.toLocaleString();
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    let animated = false;
+    const statsSection = document.querySelector('.stats-section');
+    if (!statsSection) return;
+    const observer = new IntersectionObserver(function(entries) {
+      if (entries[0].isIntersecting && !animated) {
+        animated = true;
+        document.querySelectorAll('.stat-number').forEach(function(el) {
+          const target = parseInt(el.textContent.replace(/\D/g, '')) || 0;
+          animateCountUp(el, target);
+        });
+        observer.disconnect();
+      }
+    }, { threshold: 0.3 });
+    observer.observe(statsSection);
+  });
+  </script>
+</body>
+</html>
